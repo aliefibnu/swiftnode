@@ -1,0 +1,117 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import { legalLinks, siteConfig } from '../config/site';
+
+interface TocItem {
+  id: string;
+  label: string;
+}
+
+interface Props {
+  title: string;
+  docCode: string;
+  description: string;
+  toc: TocItem[];
+}
+
+const { title, description, toc } = Astro.props;
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+
+<BaseLayout title={`${title} — ${siteConfig.brandName}`} description={description}>
+  <section class="border-b border-line bg-surface">
+    <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+      <nav aria-label="Breadcrumb" class="mb-4 flex items-center gap-2 font-mono text-[12px] text-ink-muted">
+        <a href="/" class="hover:text-ink">Beranda</a>
+        <span aria-hidden="true">/</span>
+        <span class="text-ink">{title}</span>
+      </nav>
+      <h1 class="text-3xl font-semibold tracking-[-0.025em] text-ink sm:text-4xl">
+        {title}
+      </h1>
+      <p class="mt-2 font-mono text-[12px] text-ink-muted">
+        Diperbarui: {siteConfig.legalUpdatedAt}
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-canvas">
+    <div class="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-12">
+      <aside class="lg:col-span-3">
+        <div class="lg:sticky lg:top-24 space-y-6">
+          <div class="border border-line bg-surface p-4">
+            <p class="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-ink-muted">
+              Daftar Isi
+            </p>
+            <ul class="mt-3 space-y-2 text-[13px]">
+              {toc.map((item) => (
+                <li>
+                  <a href={`#${item.id}`} class="text-ink-secondary transition-colors hover:text-accent">
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="border border-line bg-canvas p-4">
+            <p class="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-ink-muted">
+              Dokumen Lainnya
+            </p>
+            <ul class="mt-3 space-y-2 text-[13px]">
+              {legalLinks.map((link) => {
+                const isActive = currentPath === link.href;
+                return (
+                  <li>
+                    <a
+                      href={link.href}
+                      aria-current={isActive ? 'page' : undefined}
+                      class={
+                        isActive
+                          ? 'font-medium text-accent'
+                          : 'text-ink-secondary transition-colors hover:text-ink'
+                      }
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </div>
+      </aside>
+
+      <article class="legal-prose lg:col-span-9">
+        <slot />
+
+        <div class="mt-12 border border-line bg-surface p-5">
+          <p class="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-ink-muted">
+            Informasi Pengelola Layanan
+          </p>
+          <dl class="mt-3 grid gap-3 text-[13.5px] sm:grid-cols-2">
+            <div>
+              <dt class="text-ink-muted">Nama Usaha / Brand</dt>
+              <dd class="font-medium text-ink">{siteConfig.brandName}</dd>
+            </div>
+            <div>
+              <dt class="text-ink-muted">Nama Pengelola</dt>
+              <dd class="font-medium text-ink">{siteConfig.ownerName}</dd>
+            </div>
+            <div>
+              <dt class="text-ink-muted">Email Layanan Pelanggan</dt>
+              <dd class="font-mono text-[13px] text-ink">{siteConfig.email}</dd>
+            </div>
+            <div>
+              <dt class="text-ink-muted">WhatsApp &amp; Domisili</dt>
+              <dd class="text-ink">
+                <span class="font-mono text-[13px] tabular-nums">{siteConfig.whatsappDisplay}</span>
+                &middot; {siteConfig.cityProvince}
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

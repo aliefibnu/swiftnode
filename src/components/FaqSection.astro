@@ -1,0 +1,29 @@
+---
+import { faqItems } from '../config/site';
+---
+
+<section id="faq" class="bg-canvas" aria-labelledby="faq-heading">
+  <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
+    <div class="grid gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <h2
+          id="faq-heading"
+          class="text-[1.75rem] font-semibold tracking-[-0.025em] text-ink"
+        >
+          FAQ
+        </h2>
+      </div>
+
+      <div class="faq-accordion lg:col-span-8">
+        {faqItems.map((item, index) => (
+          <details open={index === 0}>
+            <summary>{item.question}</summary>
+            <div class="faq-answer">
+              <p>{item.answer}</p>
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

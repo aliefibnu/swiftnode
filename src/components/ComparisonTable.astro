@@ -1,0 +1,135 @@
+---
+import { storagePlans, siteConfig, formatIDR } from '../config/site';
+
+interface SpecRow {
+  label: string;
+  values: string[];
+  mono?: boolean;
+  highlight?: boolean;
+}
+
+const rows: SpecRow[] = [
+  {
+    label: 'Kapasitas HDD',
+    values: storagePlans.map((p) => `${p.storageGB.toLocaleString('id-ID')} GB (${p.storageTB} TB)`),
+    mono: true,
+  },
+  {
+    label: 'Konfigurasi RAID',
+    values: storagePlans.map((p) => p.raid),
+    mono: true,
+  },
+  {
+    label: 'Jenis Media Disk',
+    values: storagePlans.map(() => 'Enterprise HDD'),
+  },
+  {
+    label: 'Alokasi vCPU',
+    values: storagePlans.map((p) => `${p.vcpu} Core`),
+    mono: true,
+  },
+  {
+    label: 'Alokasi RAM',
+    values: storagePlans.map((p) => `${p.ramGB} GB`),
+    mono: true,
+  },
+  {
+    label: 'Virtualisasi',
+    values: storagePlans.map(() => 'KVM'),
+    mono: true,
+  },
+  {
+    label: 'Panel Kontrol',
+    values: storagePlans.map(() => siteConfig.infrastructure.panel),
+  },
+  {
+    label: 'IP Publik',
+    values: storagePlans.map(() => '1× Dedicated IPv4'),
+    mono: true,
+  },
+  {
+    label: 'Bandwidth',
+    values: storagePlans.map(() => 'Unlimited'),
+  },
+  {
+    label: 'Private Network',
+    values: storagePlans.map(() => 'Ke VPS Indonesia'),
+  },
+  {
+    label: 'Lokasi Datacenter',
+    values: storagePlans.map(() => 'Jakarta (Gd. M-TEN)'),
+  },
+  {
+    label: 'Tarif / Bulan',
+    values: storagePlans.map((p) => formatIDR(p.priceIDR)),
+    mono: true,
+    highlight: true,
+  },
+];
+---
+
+<section id="spesifikasi" class="border-b border-line bg-surface">
+  <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
+    <h2 class="text-[1.75rem] font-semibold tracking-[-0.025em] text-ink sm:text-[2.1rem]">
+      Perbandingan spesifikasi
+    </h2>
+
+    <div
+      tabindex="0"
+      role="region"
+      aria-labelledby="comparison-table-caption"
+      class="mt-8 overflow-x-auto border border-line bg-canvas focus-visible:outline-2"
+    >
+      <table class="w-full min-w-[720px] border-separate border-spacing-0 text-left text-[13.5px]">
+        <caption id="comparison-table-caption" class="sr-only">
+          Tabel perbandingan spesifikasi teknis empat paket VPS Backup Storage RAID 10 SwiftNode
+        </caption>
+        <thead>
+          <tr>
+            <th
+              scope="col"
+              class="sticky left-0 z-10 w-[220px] border-r border-b border-line bg-surface px-4 py-3.5 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-ink-muted"
+            >
+              Parameter
+            </th>
+            {storagePlans.map((plan) => (
+              <th
+                scope="col"
+                class="border-r border-b border-line bg-surface px-4 py-3.5 font-semibold text-ink last:border-r-0"
+              >
+                {plan.name}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr class={row.highlight ? 'bg-surface/80' : ''}>
+              <th
+                scope="row"
+                class:list={[
+                  'sticky left-0 z-10 border-r border-b border-line-subtle px-4 py-3 font-medium text-ink',
+                  row.highlight ? 'border-b-0 bg-surface font-semibold' : 'bg-canvas',
+                ]}
+              >
+                {row.label}
+              </th>
+              {row.values.map((val) => (
+                <td
+                  class:list={[
+                    'border-r border-b border-line-subtle px-4 py-3 last:border-r-0',
+                    row.highlight && 'border-b-0 font-semibold text-ink',
+                    !row.highlight && 'text-ink-secondary',
+                    row.mono && 'font-mono text-[13px] tabular-nums',
+                  ]}
+                >
+                  {val}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

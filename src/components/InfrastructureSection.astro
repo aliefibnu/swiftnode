@@ -1,0 +1,70 @@
+---
+import { siteConfig } from '../config/site';
+
+const pillars = [
+  {
+    title: 'Datacenter Gd. M-TEN, Jakarta',
+    body: 'Fasilitas datacenter di Jakarta dengan latensi domestik rendah (IIX/OpenIXP) untuk replikasi backup antar server Indonesia.',
+  },
+  {
+    title: 'Enterprise HDD dengan RAID 10',
+    body: 'Konfigurasi mirroring dan striping pada disk Enterprise. Data tetap utuh saat satu disk dalam pasangan mirror mengalami gangguan.',
+  },
+  {
+    title: 'Virtualisasi KVM & Virtualizor',
+    body: 'Isolasi penuh CPU dan RAM melalui KVM. Kelola reboot, reinstall OS, dan konsol VNC dari panel Virtualizor.',
+  },
+  {
+    title: 'Private Network & IPv4 Dedikasi',
+    body: '1 alamat IPv4 dedikasi, bandwidth unlimited, dan dukungan private network ke VPS utama di Indonesia.',
+  },
+];
+
+const workloads = [
+  'rsync / rclone',
+  'Proxmox Backup Server',
+  'restic / BorgBackup',
+  'pg_dump / mysqldump',
+  'Nextcloud / SFTP',
+  'MinIO (S3-compatible)',
+];
+---
+
+<section id="infrastruktur" class="border-b border-line bg-canvas">
+  <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
+    <h2 class="text-[1.75rem] font-semibold tracking-[-0.025em] text-ink sm:text-[2.1rem]">
+      Infrastruktur
+    </h2>
+
+    <!-- 4 Architectural Pillars -->
+    <div class="mt-8 grid border-t border-l border-line md:grid-cols-2">
+      {pillars.map((pillar) => (
+        <div class="border-r border-b border-line p-6 sm:p-8">
+          <h3 class="text-[1.1rem] font-semibold tracking-[-0.015em] text-ink">
+            {pillar.title}
+          </h3>
+          <p class="mt-2 max-w-[54ch] text-[14px] leading-relaxed text-ink-secondary">
+            {pillar.body}
+          </p>
+        </div>
+      ))}
+    </div>
+
+    <!-- Supported Backup Workloads -->
+    <div class="mt-10 grid border-t border-l border-line sm:grid-cols-2 lg:grid-cols-3">
+      {workloads.map((tool) => (
+        <div class="border-r border-b border-line px-4 py-3.5 font-mono text-[13px] font-medium text-ink">
+          {tool}
+        </div>
+      ))}
+    </div>
+
+    <p class="mt-8 text-[13.5px] leading-relaxed text-ink-secondary">
+      Penggunaan layanan {siteConfig.brandName} tunduk pada larangan penyimpanan konten melanggar
+      hak cipta maupun materi ilegal sesuai{' '}
+      <a href="/syarat-ketentuan" class="font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-accent hover:text-accent">
+        Syarat &amp; Ketentuan
+      </a>.
+    </p>
+  </div>
+</section>

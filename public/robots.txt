@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://swiftnode-id.pages.dev/sitemap-index.xml

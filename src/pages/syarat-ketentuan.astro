@@ -1,0 +1,154 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { siteConfig, storagePlans, formatIDR } from '../config/site';
+
+const toc = [
+  { id: 'definisi', label: '1. Definisi & Ruang Lingkup' },
+  { id: 'layanan-harga', label: '2. Layanan & Harga' },
+  { id: 'pembayaran-aktivasi', label: '3. Pembayaran & Aktivasi' },
+  { id: 'penggunaan', label: '4. Penggunaan yang Diperbolehkan' },
+  { id: 'kewajiban-pelanggan', label: '5. Tanggung Jawab Data Pelanggan' },
+  { id: 'hak-kewajiban-penyedia', label: '6. Hak & Kewajiban SwiftNode' },
+  { id: 'penghentian', label: '7. Penangguhan & Penghentian' },
+  { id: 'perubahan', label: '8. Perubahan Ketentuan' },
+];
+---
+
+<LegalLayout
+  title="Syarat & Ketentuan"
+  docCode="LEGAL-TOS-01"
+  description={`Ketentuan penggunaan layanan VPS Backup Storage RAID 10 yang dikelola oleh ${siteConfig.brandName}.`}
+  toc={toc}
+>
+  <section id="definisi">
+    <h2>1. Definisi &amp; Ruang Lingkup</h2>
+    <p>
+      Dengan memesan atau menggunakan layanan dari <strong>{siteConfig.brandName}</strong>, Anda
+      (&ldquo;Pelanggan&rdquo;) menyetujui seluruh ketentuan yang tercantum pada halaman ini.
+      Dokumen ini mengatur hak dan kewajiban antara Pelanggan dan pengelola{' '}
+      <strong>{siteConfig.brandName}</strong> ({siteConfig.ownerName}) terkait penyediaan layanan
+      VPS Backup Storage.
+    </p>
+  </section>
+
+  <section id="layanan-harga">
+    <h2>2. Layanan &amp; Harga</h2>
+    <p>
+      {siteConfig.brandName} menyediakan layanan server virtual (VPS) khusus penyimpanan data
+      cadangan berbasis virtualisasi KVM, panel Virtualizor, dan Enterprise HDD RAID 10 di{' '}
+      {siteConfig.infrastructure.datacenter}. Seluruh paket berlaku siklus tagihan bulanan dalam
+      mata uang Rupiah (IDR):
+    </p>
+    <ul>
+      {storagePlans.map((plan) => (
+        <li>
+          <strong>{plan.name} ({plan.code})</strong>: {plan.vcpu} vCPU, {plan.ramGB} GB RAM,{' '}
+          {plan.storageGB.toLocaleString('id-ID')} GB Enterprise HDD ({plan.raid}) &mdash;{' '}
+          <strong>{formatIDR(plan.priceIDR)}/bulan</strong>.
+        </li>
+      ))}
+    </ul>
+    <p>
+      Harga mencakup 1× Dedicated IPv4, bandwidth unlimited sesuai penggunaan wajar jaringan, dan
+      akses private network ke server VPS di Indonesia apabila tersedia pada segmen datacenter
+      yang sama.
+    </p>
+  </section>
+
+  <section id="pembayaran-aktivasi">
+    <h2>3. Pembayaran &amp; Aktivasi</h2>
+    <ul>
+      <li>
+        Pembayaran diterima melalui <strong>QRIS</strong> dan <strong>Transfer Bank BCA</strong>{' '}
+        sesuai nominal tagihan yang disepakati pada saat pemesanan.
+      </li>
+      <li>
+        Aktivasi (<em>provisioning</em>) layanan dilakukan setelah dana terverifikasi masuk, dengan
+        estimasi <strong>1 hingga 6 jam kerja</strong> pada jam operasional ({siteConfig.operatingHours}).
+      </li>
+      <li>
+        Kredensial akses server (alamat IPv4, akses SSH root, dan panel Virtualizor) dikirimkan
+        melalui email atau nomor WhatsApp yang diberikan Pelanggan saat pemesanan.
+      </li>
+      <li>
+        Perpanjangan layanan wajib dibayarkan sebelum tanggal jatuh tempo bulanan untuk menghindari
+        penangguhan otomatis atau penghapusan data permanen setelah masa tenggang berakhir.
+      </li>
+    </ul>
+  </section>
+
+  <section id="penggunaan">
+    <h2>4. Penggunaan yang Diperbolehkan &amp; Larangan</h2>
+    <p>
+      Layanan ditujukan untuk kebutuhan penyimpanan data legal, pencadangan server, snapshot
+      database, arsip dokumen, serta sinkronisasi file milik Pelanggan. Pelanggan{' '}
+      <strong>dilarang keras</strong> menggunakan layanan untuk:
+    </p>
+    <ul>
+      <li>Menyimpan atau menyebarkan konten yang melanggar hak cipta (warez, media bajakan, lisensi ilegal).</li>
+      <li>Menyimpan materi ilegal menurut hukum yang berlaku di Republik Indonesia.</li>
+      <li>Aktivitas phishing, malware, ransomware, botnet, DDoS, pemindaian port agresif, atau spam.</li>
+      <li>Skema penipuan, perjudian daring, investasi ilegal, atau aktivitas yang merugikan pihak ketiga.</li>
+    </ul>
+  </section>
+
+  <section id="kewajiban-pelanggan">
+    <h2>5. Tanggung Jawab Data &amp; Keamanan Pelanggan</h2>
+    <ul>
+      <li>
+        Pelanggan memegang kendali root penuh dan bertanggung jawab penuh atas keamanan akun,
+        konfigurasi firewall/SSH, pembaruan sistem operasi, serta kerahasiaan kata sandi maupun
+        kunci SSH.
+      </li>
+      <li>
+        Meskipun array penyimpanan menggunakan <strong>RAID 10</strong> untuk redundansi perangkat
+        keras terhadap kegagalan disk, RAID bukanlah pengganti salinan cadangan terpisah
+        (<em>off-site backup</em>). Pelanggan disarankan tetap menyimpan salinan data kritis pada
+        lokasi independen lain.
+      </li>
+      <li>
+        Pelanggan bertanggung jawab penuh atas seluruh file dan trafik yang keluar maupun masuk
+        melalui layanan miliknya.
+      </li>
+    </ul>
+  </section>
+
+  <section id="hak-kewajiban-penyedia">
+    <h2>6. Hak &amp; Kewajiban {siteConfig.brandName}</h2>
+    <ul>
+      <li>
+        Menjaga ketersediaan node host, jaringan, serta melakukan pemantauan perangkat keras array
+        RAID 10 dan fasilitas datacenter secara berkala.
+      </li>
+      <li>
+        Memberikan pemberitahuan terlebih dahulu melalui email atau WhatsApp apabila terdapat
+        pemeliharaan terjadwal yang berpotensi memengaruhi konektivitas layanan.
+      </li>
+      <li>
+        Memberikan bantuan teknis tingkat infrastruktur (jaringan node, panel Virtualizor, status
+        host, dan reset akses). Manajemen aplikasi di dalam OS guest sepenuhnya menjadi wewenang
+        Pelanggan.
+      </li>
+    </ul>
+  </section>
+
+  <section id="penghentian">
+    <h2>7. Penangguhan &amp; Penghentian Layanan</h2>
+    <p>
+      {siteConfig.brandName} berhak menangguhkan sementara atau menghentikan layanan secara
+      sepihak apabila ditemukan pelanggaran terhadap Pasal 4 (Penggunaan yang Diperbolehkan),
+      permintaan resmi dari otoritas berwenang, atau keterlambatan pembayaran melampaui batas
+      waktu perpanjangan. Untuk layanan yang tidak diperpanjang, data akan dihapus secara permanen
+      maksimal 7 (tujuh) hari kalender setelah tanggal jatuh tempo.
+    </p>
+  </section>
+
+  <section id="perubahan">
+    <h2>8. Perubahan Ketentuan</h2>
+    <p>
+      {siteConfig.brandName} dapat memperbarui Syarat &amp; Ketentuan ini sewaktu-waktu untuk
+      menyesuaikan kebijakan operasional maupun ketentuan hukum di Indonesia. Tanggal pembaruan
+      terakhir selalu dicantumkan pada bagian atas dokumen ini.
+    </p>
+  </section>
+</LegalLayout>

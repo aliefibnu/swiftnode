@@ -1,0 +1,93 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { siteConfig } from '../config/site';
+
+const toc = [
+  { id: 'prinsip', label: '1. Prinsip Umum' },
+  { id: 'layak-refund', label: '2. Kondisi yang Memenuhi Syarat' },
+  { id: 'tidak-layak', label: '3. Kondisi Non-Refundable' },
+  { id: 'prosedur', label: '4. Prosedur Pengajuan' },
+  { id: 'pencairan', label: '5. Metode & Estimasi Pencairan' },
+];
+---
+
+<LegalLayout
+  title="Kebijakan Pengembalian Dana"
+  docCode="LEGAL-REF-03"
+  description={`Ketentuan pembatalan dan pengembalian dana (refund) untuk seluruh paket VPS Backup Storage ${siteConfig.brandName}.`}
+  toc={toc}
+>
+  <section id="prinsip">
+    <h2>1. Prinsip Umum</h2>
+    <p>
+      Layanan VPS Backup Storage yang disediakan oleh <strong>{siteConfig.brandName}</strong>{' '}
+      merupakan layanan infrastruktur digital berbasis sumber daya server yang dialokasikan secara
+      eksklusif (vCPU, RAM, kapasitas Enterprise HDD RAID 10, dan alamat IPv4 dedikasi). Oleh
+      karena itu, seluruh pembayaran bersifat <strong>final (non-refundable)</strong> setelah
+      server berhasil diaktifkan dan kredensial akses dikirimkan kepada Pelanggan, kecuali pada
+      kondisi khusus yang dijelaskan pada Pasal 2.
+    </p>
+  </section>
+
+  <section id="layak-refund">
+    <h2>2. Kondisi yang Memenuhi Syarat Pengembalian Dana</h2>
+    <p>
+      Pengembalian dana penuh (100% dari nominal yang dibayarkan) dapat diajukan apabila terjadi
+      salah satu kondisi berikut yang disebabkan oleh pihak {siteConfig.brandName}:
+    </p>
+    <ul>
+      <li>
+        <strong>Kegagalan aktivasi:</strong> Server gagal diaktifkan oleh {siteConfig.brandName}{' '}
+        dalam waktu maksimal <strong>3×24 jam</strong> sejak pembayaran terverifikasi.
+      </li>
+      <li>
+        <strong>Gangguan layanan kritis dari sisi penyedia:</strong> Layanan tidak dapat diakses
+        atau tidak berfungsi sebagaimana spesifikasi yang dijanjikan akibat gangguan node host
+        {siteConfig.brandName} dan tidak terselesaikan dalam maksimal <strong>3×24 jam</strong>{' '}
+        sejak laporan resmi diterima.
+      </li>
+      <li>
+        <strong>Pembayaran ganda (double transfer):</strong> Pelanggan tidak sengaja melakukan
+        pembayaran lebih dari satu kali untuk satu tagihan pesanan yang sama (pengembalian berlaku
+        untuk nominal kelebihan).
+      </li>
+    </ul>
+  </section>
+
+  <section id="tidak-layak">
+    <h2>3. Kondisi yang Tidak Dapat Dikembalikan (Non-Refundable)</h2>
+    <p>Pengembalian dana tidak berlaku apabila:</p>
+    <ul>
+      <li>Layanan sudah aktif, sesuai spesifikasi paket, dan kredensial akses telah dikirimkan.</li>
+      <li>Terjadi perubahan kebutuhan pribadi, kesalahan memilih kapasitas paket, atau pembatalan sepihak setelah server aktif.</li>
+      <li>Layanan ditangguhkan atau dihentikan karena pelanggaran Syarat &amp; Ketentuan (termasuk penyimpanan konten hak cipta, materi ilegal, phishing, malware, atau spam).</li>
+      <li>Gangguan disebabkan oleh kesalahan konfigurasi, modifikasi OS, atau kelalaian keamanan di dalam server guest oleh Pelanggan.</li>
+      <li>Pengajuan dilakukan untuk sisa masa aktif bulanan (tidak tersedia refund prorata).</li>
+    </ul>
+  </section>
+
+  <section id="prosedur">
+    <h2>4. Prosedur Pengajuan Pengembalian Dana</h2>
+    <p>
+      Apabila memenuhi ketentuan pada Pasal 2, silakan kirimkan permohonan pengembalian dana
+      melalui email ke <strong>{siteConfig.email}</strong> atau WhatsApp{' '}
+      <strong>{siteConfig.whatsappDisplay}</strong> dengan menyertakan:
+    </p>
+    <ol>
+      <li>Nama pemesan dan nomor WhatsApp / email terdaftar.</li>
+      <li>Nama paket VPS Backup Storage yang dipesan.</li>
+      <li>Bukti pembayaran sah (tangkapan layar transaksi QRIS atau Transfer Bank BCA).</li>
+      <li>Uraian singkat kendala atau nomor tiket laporan yang telah dibuat sebelumnya.</li>
+    </ol>
+  </section>
+
+  <section id="pencairan">
+    <h2>5. Metode &amp; Estimasi Pencairan</h2>
+    <p>
+      Setiap permohonan yang masuk akan diverifikasi dalam waktu maksimal{' '}
+      <strong>2×24 jam kerja</strong>. Apabila disetujui, pengembalian dana diproses melalui
+      transfer bank (diutamakan ke rekening BCA atau rekening atas nama pengirim yang sama) dalam
+      estimasi <strong>3 hingga 5 hari kerja</strong>.
+    </p>
+  </section>
+</LegalLayout>

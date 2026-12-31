@@ -1,0 +1,104 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { siteConfig } from '../config/site';
+
+const toc = [
+  { id: 'komitmen', label: '1. Komitmen Privasi' },
+  { id: 'data-dikumpulkan', label: '2. Data yang Dikumpulkan' },
+  { id: 'tujuan-penggunaan', label: '3. Tujuan Penggunaan Data' },
+  { id: 'penyimpanan-keamanan', label: '4. Penyimpanan & Keamanan' },
+  { id: 'pihak-ketiga', label: '5. Pembagian ke Pihak Ketiga' },
+  { id: 'hak-pengguna', label: '6. Hak Pengguna atas Data' },
+  { id: 'kontak-privasi', label: '7. Kontak Terkait Privasi' },
+];
+---
+
+<LegalLayout
+  title="Kebijakan Privasi"
+  docCode="LEGAL-PRIV-02"
+  description={`Penjelasan pengelolaan dan perlindungan data pribadi pelanggan oleh ${siteConfig.brandName} sesuai prinsip perlindungan data pribadi.`}
+  toc={toc}
+>
+  <section id="komitmen">
+    <h2>1. Komitmen Privasi</h2>
+    <p>
+      <strong>{siteConfig.brandName}</strong> menghormati privasi setiap pelanggan dan
+      berkomitmen melindungi data pribadi yang Anda berikan saat berkonsultasi, memesan, atau
+      menggunakan layanan VPS Backup Storage kami. Kami tidak memperjualbelikan, menyewakan, atau
+      menukar data pribadi pelanggan kepada pihak mana pun untuk tujuan pemasaran pihak ketiga.
+    </p>
+  </section>
+
+  <section id="data-dikumpulkan">
+    <h2>2. Data yang Dikumpulkan</h2>
+    <p>
+      Dalam proses pemesanan dan pengelolaan layanan, kami hanya mengumpulkan informasi dasar yang
+      relevan dan diberikan secara sukarela oleh Pelanggan:
+    </p>
+    <ul>
+      <li><strong>Nama lengkap atau nama kontak</strong> untuk identifikasi pesanan dan faktur.</li>
+      <li><strong>Alamat email aktif</strong> untuk pengiriman kredensial server, notifikasi jatuh tempo, dan dukungan teknis.</li>
+      <li><strong>Nomor WhatsApp aktif</strong> untuk komunikasi pesanan, konfirmasi pembayaran, dan pemberitahuan penting layanan.</li>
+      <li><strong>Data teknis transaksi</strong> seperti nomor referensi pesanan, paket yang dipilih, nominal pembayaran dalam Rupiah, metode pembayaran (QRIS / Transfer Bank BCA), dan waktu transaksi.</li>
+    </ul>
+    <p>
+      {siteConfig.brandName} <strong>tidak menyimpan</strong> data sensitif perbankan seperti nomor
+      PIN, kata sandi mobile banking, atau CVV kartu pembayaran.
+    </p>
+  </section>
+
+  <section id="tujuan-penggunaan">
+    <h2>3. Tujuan Penggunaan Data</h2>
+    <p>Data pribadi yang dikumpulkan hanya digunakan untuk keperluan berikut:</p>
+    <ol>
+      <li>Memproses pemesanan dan memverifikasi pembayaran melalui QRIS atau Transfer Bank BCA.</li>
+      <li>Melakukan aktivasi (<em>provisioning</em>) layanan VPS Backup Storage dan mengirimkan kredensial akses.</li>
+      <li>Memberikan layanan dukungan teknis dan menyampaikan pemberitahuan pemeliharaan atau jatuh tempo tagihan.</li>
+      <li>Memenuhi kewajiban administrasi pembukuan serta kepatuhan hukum yang berlaku di Indonesia.</li>
+    </ol>
+  </section>
+
+  <section id="penyimpanan-keamanan">
+    <h2>4. Penyimpanan &amp; Keamanan Data</h2>
+    <p>
+      Kami menerapkan langkah pengamanan yang wajar secara teknis dan administratif untuk menjaga
+      data pelanggan dari akses tidak sah, pengubahan, atau kebocoran. Data file yang Anda simpan
+      di dalam disk VPS Backup Storage berada di bawah kendali root Anda sendiri; kami tidak
+      memindai isi file pribadi pelanggan kecuali apabila diwajibkan oleh proses hukum atau
+      laporan penyalahgunaan (<em>abuse report</em>) yang sah.
+    </p>
+  </section>
+
+  <section id="pihak-ketiga">
+    <h2>5. Pembagian ke Pihak Ketiga</h2>
+    <p>
+      Kami hanya dapat membagikan informasi terbatas apabila benar-benar diperlukan untuk:
+    </p>
+    <ul>
+      <li>Memproses transaksi pembayaran melalui penyedia layanan pembayaran resmi (seperti pemrosesan QRIS atau perbankan BCA).</li>
+      <li>Mematuhi permintaan resmi yang sah dari instansi penegak hukum atau otoritas regulator di Republik Indonesia.</li>
+    </ul>
+    <p>
+      Di luar kedua hal di atas, data pelanggan tidak akan dibagikan kepada pihak ketiga tanpa
+      persetujuan tertulis Pelanggan.
+    </p>
+  </section>
+
+  <section id="hak-pengguna">
+    <h2>6. Hak Pengguna atas Data</h2>
+    <p>
+      Pelanggan berhak meminta akses, koreksi, pembaruan, maupun penghapusan data kontak pribadi
+      yang tersimpan pada sistem administrasi {siteConfig.brandName}, sepanjang tidak bertentangan
+      dengan kewajiban penyimpanan catatan transaksi sesuai ketentuan hukum yang berlaku.
+    </p>
+  </section>
+
+  <section id="kontak-privasi">
+    <h2>7. Kontak Terkait Privasi</h2>
+    <p>
+      Pertanyaan, permintaan pembaruan data, atau pengaduan terkait kebijakan privasi ini dapat
+      dikirimkan melalui email ke <strong>{siteConfig.email}</strong> atau WhatsApp{' '}
+      <strong>{siteConfig.whatsappDisplay}</strong> pada jam operasional ({siteConfig.operatingHours}).
+    </p>
+  </section>
+</LegalLayout>

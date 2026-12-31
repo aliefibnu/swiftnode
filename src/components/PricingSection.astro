@@ -1,0 +1,93 @@
+---
+import {
+  storagePlans,
+  sharedPlanSpecs,
+  formatIDR,
+  buildWhatsAppOrderUrl,
+} from '../config/site';
+---
+
+<section id="harga" class="border-b border-line bg-surface">
+  <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
+    <h2 class="text-[1.75rem] font-semibold tracking-[-0.025em] text-ink sm:text-[2.1rem]">
+      Paket VPS Backup Storage
+    </h2>
+
+    <!-- Architectural 4-column hairline grid -->
+    <div class="mt-8 grid border-t border-l border-line bg-canvas md:grid-cols-2 lg:grid-cols-4">
+      {storagePlans.map((plan) => {
+        const waOrderUrl = buildWhatsAppOrderUrl(plan);
+        return (
+          <article class="flex flex-col border-r border-b border-line p-5 xl:p-6">
+            <h3 class="text-[1.12rem] font-semibold tracking-[-0.015em] text-ink">
+              {plan.name}
+            </h3>
+
+            <div class="mt-4 border-y border-line-subtle py-4">
+              <div class="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
+                <span class="font-mono text-[1.35rem] font-semibold tracking-[-0.02em] tabular-nums text-ink xl:text-[1.48rem]">
+                  {formatIDR(plan.priceIDR)}
+                </span>
+                <span class="whitespace-nowrap text-[12.5px] text-ink-muted">/ bulan</span>
+              </div>
+            </div>
+
+            <dl class="mt-5 space-y-2.5 text-[13.5px]">
+              <div class="flex items-center justify-between border-b border-line-subtle pb-2">
+                <dt class="text-ink-muted">Storage</dt>
+                <dd class="font-mono font-medium tabular-nums text-ink">
+                  {plan.storageGB.toLocaleString('id-ID')} GB HDD
+                </dd>
+              </div>
+              <div class="flex items-center justify-between border-b border-line-subtle pb-2">
+                <dt class="text-ink-muted">vCPU</dt>
+                <dd class="font-mono font-medium tabular-nums text-ink">{plan.vcpu} Core</dd>
+              </div>
+              <div class="flex items-center justify-between border-b border-line-subtle pb-2">
+                <dt class="text-ink-muted">RAM</dt>
+                <dd class="font-mono font-medium tabular-nums text-ink">{plan.ramGB} GB</dd>
+              </div>
+              <div class="flex items-center justify-between pb-1">
+                <dt class="text-ink-muted">Array</dt>
+                <dd class="font-mono font-medium text-ink">{plan.raid}</dd>
+              </div>
+            </dl>
+
+            <div class="mt-6 pt-2 flex flex-1 items-end">
+              <a
+                href={waOrderUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class:list={[
+                  'inline-flex w-full items-center justify-center gap-2 rounded-sm border px-4 py-2.5 text-[13.5px] font-medium transition-colors',
+                  plan.popular
+                    ? 'border-accent bg-accent text-white hover:border-accent-hover hover:bg-accent-hover'
+                    : 'border-ink bg-canvas text-ink hover:bg-ink hover:text-white',
+                ]}
+              >
+                <span>Pesan via WhatsApp</span>
+                <svg class="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <path d="M5 11L11 5M11 5H6M11 5V10" stroke-linecap="square" />
+                </svg>
+              </a>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+
+    <!-- Standard specs included across all tiers -->
+    <div class="mt-6 border border-line bg-canvas p-5">
+      <ul class="flex flex-wrap gap-x-6 gap-y-2 text-[13px] text-ink-secondary">
+        {sharedPlanSpecs.map((spec) => (
+          <li class="inline-flex items-center gap-2">
+            <svg class="h-3.5 w-3.5 shrink-0 text-signal" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M3 8.5L6.25 11.75L13 4.5" stroke-linecap="square" />
+            </svg>
+            <span>{spec}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

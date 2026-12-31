@@ -1,0 +1,293 @@
+---
+import { storagePlans, siteConfig, formatIDR, buildWhatsAppOrderUrl } from '../config/site';
+
+const defaultPlan = storagePlans[1];
+const initialWaUrl = buildWhatsAppOrderUrl(defaultPlan);
+const clientPlans = storagePlans.map((p) => ({
+  id: p.id,
+  name: p.name,
+  code: p.code,
+  storageGB: p.storageGB,
+  storageTB: p.storageTB,
+  vcpu: p.vcpu,
+  ramGB: p.ramGB,
+  raid: p.raid,
+  priceIDR: p.priceIDR,
+  priceText: formatIDR(p.priceIDR),
+}));
+---
+
+<section id="kalkulator" class="border-b border-line bg-canvas">
+  <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
+    <h2 class="text-[1.75rem] font-semibold tracking-[-0.025em] text-ink sm:text-[2.1rem]">
+      Kalkulator kapasitas
+    </h2>
+
+    <div
+      id="storage-calculator"
+      class="mt-8 grid border border-line bg-canvas lg:grid-cols-12"
+      data-plans={JSON.stringify(clientPlans)}
+      data-brand={siteConfig.brandName}
+      data-wa={siteConfig.whatsappNumber}
+    >
+      <!-- Controls -->
+      <div class="space-y-8 border-b border-line p-6 sm:p-8 lg:col-span-7 lg:border-r lg:border-b-0">
+        <!-- Slider: current data size -->
+        <div>
+          <div class="flex items-baseline justify-between gap-4">
+            <label for="calc-data-size" class="text-[14px] font-medium text-ink">
+              Ukuran data saat ini
+            </label>
+            <output
+              id="calc-data-output"
+              for="calc-data-size"
+              class="font-mono text-[14px] font-semibold tabular-nums text-ink"
+            >
+              1.500 GB (1,5 TB)
+            </output>
+          </div>
+          <div class="mt-3">
+            <input
+              type="range"
+              id="calc-data-size"
+              class="sn-range"
+              min="500"
+              max="7000"
+              step="250"
+              value="1500"
+              aria-valuetext="1500 gigabyte"
+            />
+          </div>
+          <div class="mt-1 flex justify-between font-mono text-[11px] text-ink-muted tabular-nums">
+            <span>500 GB</span>
+            <span>2 TB</span>
+            <span>4 TB</span>
+            <span>6 TB</span>
+            <span>7 TB</span>
+          </div>
+        </div>
+
+        <!-- Archive copies / snapshots -->
+        <fieldset>
+          <legend class="text-[14px] font-medium text-ink">
+            Salinan arsip
+          </legend>
+          <div class="mt-3 grid grid-cols-3 border border-line">
+            <label class="relative flex cursor-pointer items-center justify-center border-r border-line p-3 text-center transition-colors has-[:checked]:bg-accent-tint">
+              <input type="radio" name="calc-copies" value="1" class="sr-only" />
+              <span class="font-mono text-[14px] font-semibold text-ink">1×</span>
+            </label>
+            <label class="relative flex cursor-pointer items-center justify-center border-r border-line p-3 text-center transition-colors has-[:checked]:bg-accent-tint">
+              <input type="radio" name="calc-copies" value="1.5" class="sr-only" checked />
+              <span class="font-mono text-[14px] font-semibold text-ink">1,5×</span>
+            </label>
+            <label class="relative flex cursor-pointer items-center justify-center p-3 text-center transition-colors has-[:checked]:bg-accent-tint">
+              <input type="radio" name="calc-copies" value="2" class="sr-only" />
+              <span class="font-mono text-[14px] font-semibold text-ink">2×</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- Growth buffer -->
+        <fieldset>
+          <legend class="text-[14px] font-medium text-ink">
+            Margin pertumbuhan
+          </legend>
+          <div class="mt-3 grid grid-cols-3 border border-line">
+            <label class="relative flex cursor-pointer items-center justify-center border-r border-line p-3 text-center transition-colors has-[:checked]:bg-accent-tint">
+              <input type="radio" name="calc-buffer" value="1.2" class="sr-only" />
+              <span class="font-mono text-[14px] font-semibold text-ink">+20%</span>
+            </label>
+            <label class="relative flex cursor-pointer items-center justify-center border-r border-line p-3 text-center transition-colors has-[:checked]:bg-accent-tint">
+              <input type="radio" name="calc-buffer" value="1.3" class="sr-only" checked />
+              <span class="font-mono text-[14px] font-semibold text-ink">+30%</span>
+            </label>
+            <label class="relative flex cursor-pointer items-center justify-center p-3 text-center transition-colors has-[:checked]:bg-accent-tint">
+              <input type="radio" name="calc-buffer" value="1.5" class="sr-only" />
+              <span class="font-mono text-[14px] font-semibold text-ink">+50%</span>
+            </label>
+          </div>
+        </fieldset>
+      </div>
+
+      <!-- Result panel -->
+      <div class="flex flex-col justify-between bg-surface p-6 sm:p-8 lg:col-span-5">
+        <div>
+          <p id="calc-required" class="font-mono text-[1.75rem] font-semibold tracking-[-0.02em] tabular-nums text-ink">
+            2.925 GB
+          </p>
+
+          <div class="mt-5 border border-line bg-canvas p-4">
+            <h3 id="calc-plan-name" class="text-[1.2rem] font-semibold text-ink">
+              {defaultPlan.name} ({defaultPlan.raid})
+            </h3>
+            <p id="calc-plan-specs" class="mt-1 font-mono text-[12px] text-ink-secondary tabular-nums">
+              {defaultPlan.vcpu} vCPU &middot; {defaultPlan.ramGB} GB RAM &middot; {defaultPlan.storageGB.toLocaleString('id-ID')} GB HDD
+            </p>
+
+            <!-- Usage bar -->
+            <div class="mt-4">
+              <div class="flex justify-between font-mono text-[11px] text-ink-muted tabular-nums">
+                <span id="calc-usage-label">Terpakai 73%</span>
+                <span id="calc-free-label">Sisa 1.075 GB</span>
+              </div>
+              <div class="mt-1.5 h-2 w-full overflow-hidden border border-line bg-surface">
+                <div
+                  id="calc-usage-bar"
+                  class="h-full bg-accent transition-all duration-200"
+                  style="width: 73%"
+                ></div>
+              </div>
+            </div>
+
+            <div class="mt-4 flex items-baseline justify-between border-t border-line-subtle pt-3">
+              <span class="text-[12.5px] text-ink-muted">Biaya bulanan</span>
+              <span id="calc-plan-price" class="font-mono text-[1.35rem] font-semibold tabular-nums text-ink">
+                {formatIDR(defaultPlan.priceIDR)}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6">
+          <a
+            id="calc-order-btn"
+            href={initialWaUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex w-full items-center justify-center gap-2 rounded-sm border border-accent bg-accent px-4 py-3 text-[14px] font-medium text-white transition-colors hover:border-accent-hover hover:bg-accent-hover"
+          >
+            <span id="calc-order-label">Pesan {defaultPlan.name} via WhatsApp</span>
+            <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M5 11L11 5M11 5H6M11 5V10" stroke-linecap="square" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  interface ClientPlan {
+    id: string;
+    name: string;
+    code: string;
+    storageGB: number;
+    storageTB: number;
+    vcpu: number;
+    ramGB: number;
+    raid: string;
+    priceIDR: number;
+    priceText: string;
+  }
+
+  const root = document.getElementById('storage-calculator');
+  if (root) {
+    const plans: ClientPlan[] = JSON.parse(root.dataset.plans || '[]');
+    const brand = root.dataset.brand || 'SwiftNode';
+    const waNumber = root.dataset.wa || '';
+
+    const slider = document.getElementById('calc-data-size') as HTMLInputElement | null;
+    const dataOutput = document.getElementById('calc-data-output');
+    const requiredEl = document.getElementById('calc-required');
+    const planName = document.getElementById('calc-plan-name');
+    const planSpecs = document.getElementById('calc-plan-specs');
+    const usageLabel = document.getElementById('calc-usage-label');
+    const freeLabel = document.getElementById('calc-free-label');
+    const usageBar = document.getElementById('calc-usage-bar');
+    const planPrice = document.getElementById('calc-plan-price');
+    const orderBtn = document.getElementById('calc-order-btn') as HTMLAnchorElement | null;
+    const orderLabel = document.getElementById('calc-order-label');
+
+    const formatNum = (n: number) => Math.round(n).toLocaleString('id-ID');
+
+    function updateCalculator() {
+      if (!slider) return;
+      const baseGB = Number(slider.value);
+      slider.style.setProperty('--attr-min', slider.min || '500');
+      slider.style.setProperty('--attr-max', slider.max || '7000');
+      slider.style.setProperty('--control-value', String(baseGB));
+      slider.setAttribute('aria-valuetext', `${baseGB} gigabyte`);
+
+      const copiesInput = root?.querySelector<HTMLInputElement>('input[name="calc-copies"]:checked');
+      const bufferInput = root?.querySelector<HTMLInputElement>('input[name="calc-buffer"]:checked');
+      const copies = Number(copiesInput?.value || '1.5');
+      const buffer = Number(bufferInput?.value || '1.3');
+
+      const requiredGB = Math.ceil(baseGB * copies * buffer);
+      const selectedPlan = plans.find((p) => p.storageGB >= requiredGB);
+      const isOverflow = !selectedPlan;
+      const displayPlan = selectedPlan || plans[plans.length - 1];
+
+      if (dataOutput) {
+        const tb = (baseGB / 1000).toFixed(1).replace('.', ',');
+        dataOutput.textContent = `${formatNum(baseGB)} GB (${tb} TB)`;
+      }
+      if (requiredEl) {
+        requiredEl.textContent = `${formatNum(requiredGB)} GB`;
+      }
+      if (planName) {
+        planName.textContent = isOverflow
+          ? 'Multi-Node (> 8 TB)'
+          : `${displayPlan.name} (${displayPlan.raid})`;
+      }
+      if (planSpecs) {
+        planSpecs.textContent = isOverflow
+          ? `${displayPlan.name} (${formatNum(displayPlan.storageGB)} GB HDD)+`
+          : `${displayPlan.vcpu} vCPU · ${displayPlan.ramGB} GB RAM · ${formatNum(displayPlan.storageGB)} GB HDD`;
+      }
+
+      const usagePct = Math.min(100, Math.round((requiredGB / displayPlan.storageGB) * 100));
+      const diffGB = displayPlan.storageGB - requiredGB;
+      if (usageLabel) {
+        usageLabel.textContent = isOverflow
+          ? `+${formatNum(Math.abs(diffGB))} GB`
+          : `Terpakai ${usagePct}%`;
+      }
+      if (freeLabel) {
+        freeLabel.textContent = isOverflow
+          ? 'Node tambahan'
+          : `Sisa ${formatNum(diffGB)} GB`;
+      }
+      if (usageBar) {
+        usageBar.style.width = `${usagePct}%`;
+        usageBar.classList.toggle('bg-warn', isOverflow || usagePct >= 92);
+        usageBar.classList.toggle('bg-accent', !isOverflow && usagePct < 92);
+      }
+
+      if (planPrice) {
+        planPrice.textContent = isOverflow ? `Mulai ${displayPlan.priceText}` : displayPlan.priceText;
+      }
+
+      const message = isOverflow
+        ? [
+            `Halo ${brand}, kebutuhan backup saya sekitar ${formatNum(requiredGB)} GB (data aktif ${formatNum(baseGB)} GB).`,
+            'Mohon rekomendasi pembagian multi-node VPS Backup Storage RAID 10 dan informasi pembayaran QRIS / Transfer Bank BCA.',
+          ].join('\n')
+        : [
+            `Halo ${brand}, saya tertarik memesan paket berikut:`,
+            `- Paket: ${displayPlan.name} (${displayPlan.code})`,
+            `- Spesifikasi: ${displayPlan.vcpu} vCPU, ${displayPlan.ramGB} GB RAM, ${formatNum(displayPlan.storageGB)} GB Enterprise HDD (${displayPlan.raid})`,
+            `- Harga: ${displayPlan.priceText}/bulan`,
+            `- Estimasi kebutuhan: ${formatNum(requiredGB)} GB`,
+            'Mohon informasi ketersediaan dan instruksi pembayaran via QRIS / Transfer Bank BCA.',
+          ].join('\n');
+
+      if (orderBtn) {
+        orderBtn.href = `https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`;
+      }
+      if (orderLabel) {
+        orderLabel.textContent = isOverflow
+          ? 'Konsultasi via WhatsApp'
+          : `Pesan ${displayPlan.name} via WhatsApp`;
+      }
+    }
+
+    slider?.addEventListener('input', updateCalculator);
+    root.querySelectorAll('input[type="radio"]').forEach((input) => {
+      input.addEventListener('change', updateCalculator);
+    });
+    updateCalculator();
+  }
+</script>

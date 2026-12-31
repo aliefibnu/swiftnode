@@ -1,0 +1,196 @@
+---
+import { siteConfig, formatIDR, storagePlans } from '../config/site';
+
+const minPrice = formatIDR(storagePlans[0].priceIDR);
+---
+
+<section class="relative border-b border-line bg-canvas bg-grid-hairline">
+  <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20">
+    <div class="grid items-center gap-12 lg:grid-cols-12">
+      <!-- Left column: Identity & Value -->
+      <div class="lg:col-span-6">
+        <h1 class="text-[2rem] font-semibold leading-[1.12] tracking-[-0.03em] text-ink sm:text-[2.65rem] lg:text-[3rem]">
+          {siteConfig.brandName}: VPS Backup Storage RAID 10 di Jakarta.
+        </h1>
+
+        <p class="mt-5 max-w-[52ch] text-[15.5px] leading-[1.65] text-ink-secondary sm:text-[16.5px]">
+          Server penyimpanan khusus 2 TB hingga 8 TB berbasis Enterprise HDD RAID 10 dan
+          virtualisasi KVM di datacenter Gd. M-TEN Jakarta.
+        </p>
+
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+          <a
+            href="#harga"
+            class="inline-flex w-full items-center justify-center gap-2 rounded-sm border border-accent bg-accent px-5 py-2.5 text-[14px] font-medium text-white transition-colors hover:border-accent-hover hover:bg-accent-hover sm:w-auto"
+          >
+            <span>Lihat Paket &amp; Harga</span>
+            <svg class="h-4 w-4 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M8 3.25V12.75M8 12.75L4 8.75M8 12.75L12 8.75" stroke-linecap="square" />
+            </svg>
+          </a>
+          <a
+            href="#kalkulator"
+            class="inline-flex w-full items-center justify-center gap-2 rounded-sm border border-line bg-canvas px-5 py-2.5 text-[14px] font-medium text-ink transition-colors hover:border-ink hover:bg-surface sm:w-auto"
+          >
+            <span>Hitung Kapasitas</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right column: Pure Vector Isometric RAID 10 Storage Rack Illustration -->
+      <div class="lg:col-span-6">
+        <div class="overflow-hidden border border-line bg-surface p-5 sm:p-7">
+          <svg
+            viewBox="0 0 480 320"
+            class="mx-auto h-auto w-full max-w-[480px]"
+            role="img"
+            aria-label="Ilustrasi vektor cluster server penyimpanan RAID 10 dengan controller terhubung ke empat bay drive enterprise."
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <!-- Subtle flat ground plane -->
+            <ellipse cx="240" cy="288" rx="196" ry="16" fill="#E6E9EF" />
+
+            <!-- Orthogonal backplane connector lines -->
+            <path d="M240 94 V120" stroke="#0D1117" stroke-width="2" />
+            <path d="M126 120 H354" stroke="#1447E6" stroke-width="2" />
+            <path d="M126 120 V142" stroke="#1447E6" stroke-width="2" />
+            <path d="M354 120 V142" stroke="#1447E6" stroke-width="2" />
+
+            <!-- Top mirror node connectors -->
+            <circle cx="240" cy="120" r="4.5" fill="#1447E6" />
+            <circle cx="126" cy="120" r="3.5" fill="#FFFFFF" stroke="#1447E6" stroke-width="2" />
+            <circle cx="354" cy="120" r="3.5" fill="#FFFFFF" stroke="#1447E6" stroke-width="2" />
+
+            <!-- Controller Server Chassis (Top Isometric Unit) -->
+            <g>
+              <!-- Top face -->
+              <polygon points="240,22 396,52 240,82 84,52" fill="#FFFFFF" stroke="#0D1117" stroke-width="1.75" stroke-linejoin="round" />
+              <!-- Left side face -->
+              <polygon points="84,52 240,82 240,104 84,74" fill="#0D1117" stroke="#0D1117" stroke-width="1.75" stroke-linejoin="round" />
+              <!-- Right side face -->
+              <polygon points="240,82 396,52 396,74 240,104" fill="#1E2530" stroke="#0D1117" stroke-width="1.75" stroke-linejoin="round" />
+
+              <!-- Top surface server rail details -->
+              <polygon points="240,34 342,53 240,72 138,53" fill="#F6F7F9" stroke="#D5DAE2" stroke-width="1" stroke-linejoin="round" />
+              <line x1="176" y1="53" x2="304" y2="53" stroke="#1447E6" stroke-width="2" />
+              <circle cx="240" cy="53" r="6" fill="#1447E6" />
+              <circle cx="240" cy="53" r="2.2" fill="#FFFFFF" />
+
+              <!-- Front-left LED & port vents -->
+              <circle cx="102" cy="66" r="2.5" fill="#0A7A53" />
+              <circle cx="112" cy="68" r="2.5" fill="#1447E6" />
+              <line x1="128" y1="71" x2="156" y2="76.5" stroke="#4A5565" stroke-width="2" stroke-linecap="round" />
+              <line x1="166" y1="78.5" x2="194" y2="84" stroke="#4A5565" stroke-width="2" stroke-linecap="round" />
+
+              <!-- Front-right cooling slots -->
+              <line x1="258" y1="92" x2="294" y2="85" stroke="#4A5565" stroke-width="2" stroke-linecap="round" />
+              <line x1="306" y1="83" x2="342" y2="76" stroke="#4A5565" stroke-width="2" stroke-linecap="round" />
+              <line x1="354" y1="73.5" x2="380" y2="68.5" stroke="#4A5565" stroke-width="2" stroke-linecap="round" />
+            </g>
+
+            <!-- Left Mirror Pair Enclosure -->
+            <rect x="26" y="142" width="200" height="134" rx="4" fill="#FFFFFF" stroke="#D5DAE2" stroke-width="1.5" />
+            <!-- Sync bridge line between Drive 1 & Drive 2 -->
+            <path d="M126 176 V240" stroke="#0A7A53" stroke-width="2" />
+            <circle cx="126" cy="208" r="10" fill="#ECF9F3" stroke="#0A7A53" stroke-width="1.5" />
+            <path d="M121 206 H131 M128.5 203.5 L131 206 L128.5 208.5" fill="none" stroke="#0A7A53" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M131 211 H121 M123.5 208.5 L121 211 L123.5 213.5" fill="none" stroke="#0A7A53" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+
+            <!-- Drive Bay 1 (Left-A) -->
+            <g transform="translate(40, 158)">
+              <rect x="0" y="0" width="72" height="102" rx="3" fill="#F6F7F9" stroke="#0D1117" stroke-width="1.5" />
+              <rect x="8" y="10" width="56" height="14" rx="1.5" fill="#1447E6" />
+              <circle cx="16" cy="17" r="2.2" fill="#FFFFFF" />
+              <rect x="24" y="15.5" width="32" height="3" rx="1" fill="#B9CFFC" />
+              <!-- Ventilation louver slats -->
+              <rect x="8" y="34" width="56" height="4" rx="1" fill="#0D1117" />
+              <rect x="8" y="43" width="56" height="4" rx="1" fill="#0D1117" />
+              <rect x="8" y="52" width="56" height="4" rx="1" fill="#D5DAE2" />
+              <rect x="8" y="61" width="56" height="4" rx="1" fill="#D5DAE2" />
+              <!-- Locking bay handle -->
+              <rect x="8" y="76" width="56" height="16" rx="2" fill="#FFFFFF" stroke="#0D1117" stroke-width="1.25" />
+              <rect x="14" y="82" width="28" height="4" rx="1" fill="#1447E6" />
+              <circle cx="52" cy="84" r="3" fill="#0A7A53" />
+            </g>
+
+            <!-- Drive Bay 2 (Left-B Mirror) -->
+            <g transform="translate(140, 158)">
+              <rect x="0" y="0" width="72" height="102" rx="3" fill="#F6F7F9" stroke="#0D1117" stroke-width="1.5" />
+              <rect x="8" y="10" width="56" height="14" rx="1.5" fill="#1447E6" />
+              <circle cx="16" cy="17" r="2.2" fill="#FFFFFF" />
+              <rect x="24" y="15.5" width="32" height="3" rx="1" fill="#B9CFFC" />
+              <rect x="8" y="34" width="56" height="4" rx="1" fill="#0D1117" />
+              <rect x="8" y="43" width="56" height="4" rx="1" fill="#0D1117" />
+              <rect x="8" y="52" width="56" height="4" rx="1" fill="#D5DAE2" />
+              <rect x="8" y="61" width="56" height="4" rx="1" fill="#D5DAE2" />
+              <rect x="8" y="76" width="56" height="16" rx="2" fill="#FFFFFF" stroke="#0D1117" stroke-width="1.25" />
+              <rect x="14" y="82" width="28" height="4" rx="1" fill="#0A7A53" />
+              <circle cx="52" cy="84" r="3" fill="#0A7A53" />
+            </g>
+
+            <!-- Right Mirror Pair Enclosure -->
+            <rect x="254" y="142" width="200" height="134" rx="4" fill="#FFFFFF" stroke="#D5DAE2" stroke-width="1.5" />
+            <!-- Sync bridge line between Drive 3 & Drive 4 -->
+            <path d="M354 176 V240" stroke="#0A7A53" stroke-width="2" />
+            <circle cx="354" cy="208" r="10" fill="#ECF9F3" stroke="#0A7A53" stroke-width="1.5" />
+            <path d="M349 206 H359 M356.5 203.5 L359 206 L356.5 208.5" fill="none" stroke="#0A7A53" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M359 211 H349 M351.5 208.5 L349 211 L351.5 213.5" fill="none" stroke="#0A7A53" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+
+            <!-- Drive Bay 3 (Right-A) -->
+            <g transform="translate(268, 158)">
+              <rect x="0" y="0" width="72" height="102" rx="3" fill="#F6F7F9" stroke="#0D1117" stroke-width="1.5" />
+              <rect x="8" y="10" width="56" height="14" rx="1.5" fill="#0D1117" />
+              <circle cx="16" cy="17" r="2.2" fill="#0A7A53" />
+              <rect x="24" y="15.5" width="32" height="3" rx="1" fill="#4A5565" />
+              <rect x="8" y="34" width="56" height="4" rx="1" fill="#0D1117" />
+              <rect x="8" y="43" width="56" height="4" rx="1" fill="#0D1117" />
+              <rect x="8" y="52" width="56" height="4" rx="1" fill="#D5DAE2" />
+              <rect x="8" y="61" width="56" height="4" rx="1" fill="#D5DAE2" />
+              <rect x="8" y="76" width="56" height="16" rx="2" fill="#FFFFFF" stroke="#0D1117" stroke-width="1.25" />
+              <rect x="14" y="82" width="28" height="4" rx="1" fill="#1447E6" />
+              <circle cx="52" cy="84" r="3" fill="#0A7A53" />
+            </g>
+
+            <!-- Drive Bay 4 (Right-B Mirror) -->
+            <g transform="translate(368, 158)">
+              <rect x="0" y="0" width="72" height="102" rx="3" fill="#F6F7F9" stroke="#0D1117" stroke-width="1.5" />
+              <rect x="8" y="10" width="56" height="14" rx="1.5" fill="#0D1117" />
+              <circle cx="16" cy="17" r="2.2" fill="#0A7A53" />
+              <rect x="24" y="15.5" width="32" height="3" rx="1" fill="#4A5565" />
+              <rect x="8" y="34" width="56" height="4" rx="1" fill="#0D1117" />
+              <rect x="8" y="43" width="56" height="4" rx="1" fill="#0D1117" />
+              <rect x="8" y="52" width="56" height="4" rx="1" fill="#D5DAE2" />
+              <rect x="8" y="61" width="56" height="4" rx="1" fill="#D5DAE2" />
+              <rect x="8" y="76" width="56" height="16" rx="2" fill="#FFFFFF" stroke="#0D1117" stroke-width="1.25" />
+              <rect x="14" y="82" width="28" height="4" rx="1" fill="#0A7A53" />
+              <circle cx="52" cy="84" r="3" fill="#0A7A53" />
+            </g>
+
+            <!-- Horizontal stripe bus link connecting left pair and right pair -->
+            <path d="M226 208 H254" stroke="#1447E6" stroke-width="2" stroke-dasharray="4 3" />
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Compact technical spec strip -->
+    <div class="mt-12 grid grid-cols-2 border border-line bg-canvas lg:grid-cols-4">
+      <div class="border-b border-r border-line p-4 lg:border-b-0">
+        <p class="font-mono text-[10.5px] uppercase tracking-[0.06em] text-ink-muted">Kapasitas</p>
+        <p class="mt-1 whitespace-nowrap font-mono text-[15px] font-semibold tabular-nums text-ink sm:text-[17px]">2 TB – 8 TB</p>
+      </div>
+      <div class="border-b border-line p-4 lg:border-b-0 lg:border-r">
+        <p class="font-mono text-[10.5px] uppercase tracking-[0.06em] text-ink-muted">Array</p>
+        <p class="mt-1 whitespace-nowrap font-mono text-[15px] font-semibold text-ink sm:text-[17px]">RAID 10</p>
+      </div>
+      <div class="border-r border-line p-4">
+        <p class="font-mono text-[10.5px] uppercase tracking-[0.06em] text-ink-muted">Bandwidth</p>
+        <p class="mt-1 whitespace-nowrap font-mono text-[15px] font-semibold text-ink sm:text-[17px]">Unlimited</p>
+      </div>
+      <div class="p-4">
+        <p class="font-mono text-[10.5px] uppercase tracking-[0.06em] text-ink-muted">Harga</p>
+        <p class="mt-1 whitespace-nowrap font-mono text-[15px] font-semibold tabular-nums text-ink sm:text-[17px]">Mulai {minPrice}</p>
+      </div>
+    </div>
+  </div>
+</section>

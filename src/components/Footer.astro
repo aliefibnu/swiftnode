@@ -1,0 +1,99 @@
+---
+import BrandLogo from './BrandLogo.astro';
+import { legalLinks, navLinks, siteConfig, buildWhatsAppInquiryUrl } from '../config/site';
+
+const year = new Date().getFullYear();
+const waUrl = buildWhatsAppInquiryUrl(
+  `Halo ${siteConfig.brandName}, saya ingin menghubungi layanan pelanggan terkait VPS Backup Storage.`
+);
+---
+
+<footer id="kontak" class="border-t border-line bg-surface">
+  <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+    <div class="grid gap-10 md:grid-cols-12">
+      <!-- Brand -->
+      <div class="md:col-span-4">
+        <a href="/" class="inline-flex items-center" aria-label={`${siteConfig.brandName} — Beranda`}>
+          <BrandLogo size="sm" />
+        </a>
+      </div>
+
+      <!-- Navigasi -->
+      <div class="md:col-span-2">
+        <h2 class="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-ink-muted">
+          Navigasi
+        </h2>
+        <ul class="mt-4 space-y-2.5 text-[13.5px]">
+          {navLinks.slice(0, 5).map((link) => (
+            <li>
+              <a href={link.href} class="text-ink-secondary transition-colors hover:text-ink">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Kebijakan / Legalitas -->
+      <div class="md:col-span-3">
+        <h2 class="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-ink-muted">
+          Kebijakan &amp; Legalitas
+        </h2>
+        <ul class="mt-4 space-y-2.5 text-[13.5px]">
+          {legalLinks.map((link) => (
+            <li>
+              <a href={link.href} class="text-ink-secondary transition-colors hover:text-ink">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Kontak & Pengelola (Midtrans KYC) -->
+      <div class="md:col-span-3">
+        <h2 class="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-ink-muted">
+          Kontak &amp; Pengelola
+        </h2>
+        <dl class="mt-4 space-y-2.5 text-[13.5px]">
+          <div>
+            <dt class="font-mono text-[10.5px] uppercase tracking-[0.05em] text-ink-muted">Email</dt>
+            <dd>
+              <a href={`mailto:${siteConfig.email}`} class="font-mono text-[13px] text-ink underline decoration-line underline-offset-4 hover:decoration-accent hover:text-accent">
+                {siteConfig.email}
+              </a>
+            </dd>
+          </div>
+          <div>
+            <dt class="font-mono text-[10.5px] uppercase tracking-[0.05em] text-ink-muted">WhatsApp</dt>
+            <dd>
+              <a
+                href={waUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-mono text-[13px] text-ink tabular-nums underline decoration-line underline-offset-4 hover:decoration-accent hover:text-accent"
+              >
+                {siteConfig.whatsappDisplay}
+              </a>
+            </dd>
+          </div>
+          <div>
+            <dt class="font-mono text-[10.5px] uppercase tracking-[0.05em] text-ink-muted">Domisili Usaha</dt>
+            <dd class="text-ink-secondary">{siteConfig.cityProvince}</dd>
+          </div>
+          <div>
+            <dt class="font-mono text-[10.5px] uppercase tracking-[0.05em] text-ink-muted">Jam Operasional</dt>
+            <dd class="text-ink-secondary">{siteConfig.operatingHours}</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="mt-12 border-t border-line pt-6 text-[12.5px] text-ink-muted">
+      <p>
+        &copy; {year} <strong class="font-semibold text-ink">{siteConfig.brandName}</strong> &middot;
+        {siteConfig.ownerName}
+      </p>
+    </div>
+  </div>
+</footer>
